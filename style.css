@@ -1,0 +1,170 @@
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  background: #fffdf5;
+  font-family: 'Lora', Georgia, serif;
+}
+
+#wrap {
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  padding: 2rem 1rem;
+  gap: 1.5rem;
+  background: #fffdf5;
+}
+
+/* ── Cover ── */
+#cover {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.5rem;
+  animation: fadeIn 1s ease;
+}
+
+#open-btn {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: clamp(14px, 4vw, 17px);
+  padding: clamp(12px, 3vw, 16px) clamp(28px, 8vw, 42px);
+  border-radius: 999px;
+  background: #fbbf24;
+  border: none;
+  color: #78350f;
+  cursor: pointer;
+  font-weight: 700;
+  letter-spacing: 1px;
+  transition: transform 0.2s, background 0.2s;
+  box-shadow: 0 2px 18px #fbbf2466;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+#open-btn:hover  { background: #f59e0b; transform: scale(1.06); }
+#open-btn:active { transform: scale(0.95); }
+
+/* ── Surprise panel ── */
+#surprise {
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.5rem;
+  animation: fadeIn 1s ease;
+  width: 100%;
+}
+#surprise.show { display: flex; }
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(18px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ── Heading ── */
+h2 {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: clamp(16px, 5vw, 24px);
+  font-weight: 700;
+  color: #92400e;
+  text-align: center;
+  letter-spacing: 1px;
+  padding: 0 0.5rem;
+}
+
+/* ── Card ── */
+.card {
+  display: flex;
+  flex-direction: row;       /* side-by-side on tablet/desktop */
+  align-items: stretch;
+  justify-content: center;
+  border: 2.5px solid #fbbf24;
+  border-radius: 18px;
+  overflow: hidden;
+  background: #fff;
+  width: 100%;
+  max-width: 600px;
+  box-shadow: 0 4px 24px #fbbf2422;
+}
+
+/* Stack vertically on phones */
+@media (max-width: 520px) {
+  .card {
+    flex-direction: column;
+  }
+  .photo-side {
+    border-right: none !important;
+    border-bottom: 2px solid #fde68a;
+    min-height: unset !important;
+    padding: 1.2rem 1rem !important;
+  }
+  .flower-side {
+    padding: 0.8rem !important;
+  }
+}
+
+.photo-side {
+  flex: 1;
+  min-height: 240px;
+  background: #fef3c7;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-right: 2px solid #fde68a;
+  padding: 1.2rem;
+}
+
+.photo-placeholder {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  color: #d97706;
+  font-size: 13px;
+  text-align: center;
+  width: 100%;
+}
+
+.photo-placeholder img {
+  width: 100%;
+  max-width: 220px;
+  height: auto;
+  border-radius: 12px;
+  object-fit: cover;
+  box-shadow: 0 4px 16px #fbbf2455;
+}
+
+.flower-side {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+  background: #fffdf5;
+}
+
+/* Scale SVG flower on small screens */
+.flower-side svg {
+  width: clamp(130px, 40vw, 200px);
+  height: auto;
+}
+
+/* ── Message ── */
+.message {
+  font-family: 'Lora', Georgia, serif;
+  font-size: clamp(14px, 4vw, 16px);
+  color: #92400e;
+  font-style: italic;
+  text-align: center;
+  max-width: 480px;
+  line-height: 1.85;
+  border-top: 1.5px solid #fde68a;
+  padding-top: 1rem;
+  padding-left: 0.5rem;
+  padding-right: 0.5rem;
+}
+
+/* ── Emoji cover icon ── */
+#cover > div:first-child {
+  font-size: clamp(48px, 15vw, 72px);
+  text-align: center;
+}
